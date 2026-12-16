@@ -37,19 +37,22 @@ def solve(data):
             dist[h] = 0
             heap.append(h)
         heapify(heap)
+        reach = 0
+        total = 0
         while heap:
             key = pop(heap)
             u = key & 8191
             d = key >> 13
             if d == dist[u]:
+                reach += 1
+                total += d
                 for e in adj[u]:
                     v = e & 8191
                     nd = d + (e >> 13)
                     if nd < dist[v]:
                         dist[v] = nd
                         push(heap, (nd << 13) | v)
-        reach = n - dist.count(inf)
-        out.append(f"{reach} {sum(dist) - (n - reach) * inf}")
+        out.append(f"{reach} {total}")
     return "\n".join(out) + "\n"
 
 
